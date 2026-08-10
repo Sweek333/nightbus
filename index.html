@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>मकालु यातायात • Night Bus</title>
+<style>
+:root{--gold:#f6b65b;--white:#fff;--muted:#ffffff8a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#08090b;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit}
+.hero{position:fixed;inset:0;background:#08090b url("bus.webp") center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:
+linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.04) 34%,rgba(0,0,0,.10) 52%,rgba(0,0,0,.78) 100%),
+linear-gradient(90deg,rgba(0,0,0,.18),transparent 40%,rgba(0,0,0,.15))}
+.page{position:relative;z-index:2;height:100%;padding:24px 22px}
+.header{position:absolute;top:24px;left:22px;text-align:left;text-shadow:0 3px 24px #000}
+.header .mini{font-size:9px;letter-spacing:.30em;text-transform:uppercase;color:#ffffffa8}
+.header h1{margin:7px 0 0;font-size:18px;font-weight:700;letter-spacing:.04em}
+.header .lights{display:flex;justify-content:flex-start;gap:9px;margin-bottom:8px}
+.light{width:6px;height:6px;border-radius:50%;background:#35ef73;box-shadow:0 0 12px #35ef73}
+.light:nth-child(2){background:#42a5ff;box-shadow:0 0 12px #42a5ff}
+.light:nth-child(3){background:#ff4fa3;box-shadow:0 0 12px #ff4fa3}
+
+.player{position:absolute;left:22px;right:22px;bottom:max(22px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 44px));margin:0 auto;border:1px solid #ffffff1a;background:rgba(9,10,12,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:13px;box-shadow:0 20px 55px #0009,0 1px 0 #fff12 inset}
+.row{display:flex;align-items:center;gap:12px}
+.art{width:58px;height:58px;flex:0 0 58px;border-radius:15px;background:linear-gradient(145deg,#25262a,#0b0c0f);display:grid;place-items:center;border:1px solid #ffffff16;box-shadow:inset 0 1px 0 #ffffff14,0 8px 18px #0007;position:relative;overflow:hidden}
+.disc{width:45px;height:45px;border-radius:50%;position:relative;background:conic-gradient(from 20deg,#c9c9c9,#555,#e9e9e9,#777,#d8d8d8,#4b4b4b,#c9c9c9);box-shadow:inset 0 0 0 1px #fff6,0 0 13px #f6b65b22;animation:spin 4.5s linear infinite;animation-play-state:paused}
+.playing .disc{animation-play-state:running}
+.disc:before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6b65b,#8e4c2a 42%,#221418 75%);box-shadow:inset 0 0 0 1px #fff4}
+.disc:after{content:"";position:absolute;width:7px;height:7px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#111;border:2px solid #aaa;box-shadow:0 0 0 2px #222}
+@keyframes spin{to{transform:rotate(360deg)}}
+.burner{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#555;box-shadow:0 0 0 1px #000,0 0 7px transparent}.playing .burner{background:#63e6be;box-shadow:0 0 8px #63e6be}
+.info{min-width:0;flex:1}.label{font-size:8px;letter-spacing:.20em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.title{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:9px;color:#ffffff70;margin-top:2px}
+.controls{display:flex;align-items:center;gap:3px}.volume{display:flex;align-items:center;gap:5px;margin-left:3px}.volume svg{width:14px;height:14px;color:#ffffff78}.volume input{width:70px;accent-color:var(--gold);cursor:pointer}
+.btn{border:0;background:transparent;color:#ffffffb8;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.btn:hover{background:#ffffff0d;color:#fff}.btn:active{transform:scale(.93)}
+.play{width:42px;height:42px;background:#fff;color:#111;box-shadow:0 7px 20px #0005}
+.play:hover{background:#fff}
+svg{width:17px;height:17px;fill:currentColor}.play svg{width:19px;height:19px}
+.progressbox{margin:12px 1px 0}.bar{height:4px;border-radius:99px;background:#ffffff17;cursor:pointer;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f06b4e);border-radius:99px}
+.times{display:flex;justify-content:space-between;font-size:8px;color:#ffffff52;margin-top:5px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.status{font-size:9px;color:#ffffff66;display:flex;gap:6px;align-items:center}.dot{width:5px;height:5px;border-radius:50%;background:#666}.dot.on{background:#6ee7a0;box-shadow:0 0 9px #6ee7a0}
+.playlistBtn{border:1px solid #ffffff12;background:#ffffff08;color:#ffffffa8;border-radius:999px;padding:6px 10px;font-size:9px;cursor:pointer}
+.playlist{max-height:0;opacity:0;overflow:hidden;transition:.28s ease}.playlist.open{max-height:250px;opacity:1;margin-top:9px;overflow:auto}
+.track{display:flex;width:100%;align-items:center;gap:8px;padding:8px 9px;border:1px solid transparent;background:transparent;color:#ffffffa8;border-radius:11px;text-align:left;cursor:pointer}
+.track:hover{background:#ffffff07;color:#fff}.track.active{background:#f6b65b12;border-color:#f6b65b24;color:#fff}
+.n{width:18px;font-size:8px;color:#ffffff42}.track.active .n{color:var(--gold)}
+.t{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.page{padding:18px 10px}.header{top:18px;left:10px}.header h1{font-size:15px}.player{left:10px;right:10px;width:calc(100% - 20px);bottom:max(12px,env(safe-area-inset-bottom));border-radius:20px;padding:11px}.art{width:49px;height:49px;flex-basis:49px}.disc{width:38px;height:38px}.disc:before{inset:6px}.disc:after{width:6px;height:6px}.title{font-size:12px}.btn{width:31px;height:31px}.play{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero"></div>
+<main class="page">
+<header class="header">
+  <div class="lights"><i class="light"></i><i class="light"></i><i class="light"></i></div>
+  <div class="mini">Night Bus • Nepali Classics</div>
+  <h1>मकालु यातायात</h1>
+</header>
+
+<section class="player">
+  <div class="row">
+    <div class="art" id="art"><div class="disc"></div><i class="burner"></i></div>
+    <div class="info">
+      <div class="label" id="idx">01 / 10</div>
+      <div class="title" id="title">Chhitko Gunyu</div>
+      <div class="sub">रात्री यात्राको संगीत</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14h2V5H6z"/><path d="M18 5 8 12l10 7V5z"/></svg></button>
+      <button class="btn play" id="play" aria-label="Play"><svg id="playSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="btn" id="horn" aria-label="Soft horn" title="Soft horn"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 4V5l-6 4H4zm12.5 3a4.5 4.5 0 0 0-1.2-3.1v6.2a4.5 4.5 0 0 0 1.2-3.1z"/></svg></button><button class="btn" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5v14h2V5h-2z"/><path d="M6 5v14l10-7L6 5z"/></svg></button>
+    </div>
+    <div class="volume" title="Volume"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-1.2-3.1v6.2a4.5 4.5 0 0 0 1.2-3.1z"/></svg><input id="volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume"></div>
+  </div>
+  <div class="progressbox">
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  </div>
+  <div class="foot">
+    <div class="status"><i class="dot" id="dot"></i><span id="status">Ready to play</span></div>
+    <button class="playlistBtn" id="listBtn">☰ Playlist</button>
+  </div>
+  <div class="playlist" id="playlist"><div id="tracks"></div></div>
+</section>
+</main>
+
+<script>
+(()=> {
+const tracks=[
+["Chhitko Gunyu","music/Chhitko_Gunyu.mp3"],
+["Gailai Charaudai","music/Gailai_Charaudai-Paat_Bajaune_Mayalai.mp3"],
+["Ke Bhanne Hamro Samay","music/Ke_Bhanne_Hamro_Samay_(From_The_Movie_Deuta).mp3"],
+["Makhamali Pachhyaurile","music/Makhamali_Pachhyaurile.mp3"],
+["Nisthuri Mayalu","music/Nisthuri_Mayalu.mp3"],
+["Seti Khola","music/Seti_Khola(Original_Soundtrack).mp3"],
+["Tirkha Lage Nirmaya","music/Tirkha_Lage_Nirmaya_(Hami_Teen_Bhai).mp3"],
+["Trishuli Bagera","music/Trishuli_Bagera_-_Nepali_Babu_Movie_Song.mp3"],
+["Yati Chokho Yati Mitho","music/Yati_Chokho_Yati_Mitho.mp3"],
+["Aaja Hamro Bhet Bhako","music/Aaja_Hamro_Bhet_Bhako.mp3"]
+];
+const $=id=>document.getElementById(id),audio=new Audio();audio.preload="metadata"; audio.volume=0.75;
+let i=0;
+const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`:"0:00";
+function list(){ $("tracks").innerHTML=tracks.map((x,n)=>`<button class="track ${n===i?"active":""}" data-i="${n}"><span class="n">${String(n+1).padStart(2,"0")}</span><span class="t">${x[0]}</span></button>`).join("")}
+function icon(){ $("playSvg").innerHTML=audio.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>'; $("status").textContent=audio.paused?"Paused":"Now playing";$("dot").classList.toggle("on",!audio.paused);$("art").classList.toggle("playing",!audio.paused)}
+function load(n,auto=false){i=(n+tracks.length)%tracks.length;audio.src=tracks[i][1];$("title").textContent=tracks[i][0];$("idx").textContent=`${String(i+1).padStart(2,"0")} / ${tracks.length}`;$("fill").style.width="0%";$("cur").textContent="0:00";$("dur").textContent="0:00";list();if(auto)audio.play().catch(()=>{$("status").textContent="Tap play to start"})}
+$("play").onclick=()=>audio.paused?audio.play().catch(()=>{}):audio.pause();
+$("next").onclick=()=>load(i+1,true);$("prev").onclick=()=>load(i-1,true);
+$("volume").oninput=e=>audio.volume=+e.target.value;
+let hornCtx=null; function softHorn(){ hornCtx ||= new (window.AudioContext||window.webkitAudioContext)(); if(hornCtx.state==="suspended") hornCtx.resume(); const now=hornCtx.currentTime, gain=hornCtx.createGain(), o1=hornCtx.createOscillator(), o2=hornCtx.createOscillator(); o1.type="sine";o2.type="sine";o1.frequency.setValueAtTime(220,now);o1.frequency.exponentialRampToValueAtTime(185,now+0.65);o2.frequency.setValueAtTime(277,now);o2.frequency.exponentialRampToValueAtTime(233,now+0.65);gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.10,now+0.08);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.7);o1.connect(gain);o2.connect(gain);gain.connect(hornCtx.destination);o1.start(now);o2.start(now);o1.stop(now+0.72);o2.stop(now+0.72); }
+$("horn").onclick=softHorn;
+$("tracks").onclick=e=>{let b=e.target.closest(".track");if(b)load(+b.dataset.i,!audio.paused)};
+$("listBtn").onclick=()=>{let p=$("playlist");p.classList.toggle("open");$("listBtn").textContent=p.classList.contains("open")?"× Close":"☰ Playlist"};
+audio.onloadedmetadata=()=>$("dur").textContent=fmt(audio.duration);
+audio.ontimeupdate=()=>{if(audio.duration){$("fill").style.width=`${audio.currentTime/audio.duration*100}%`;$("cur").textContent=fmt(audio.currentTime)}};
+audio.onplay=icon;audio.onpause=icon;audio.onended=()=>load(i+1,true);
+$("bar").onclick=e=>{if(!audio.duration)return;let r=$("bar").getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration};
+document.onkeydown=e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();$("play").click()}if(e.code==="ArrowRight")load(i+1,true);if(e.code==="ArrowLeft")load(i-1,true)};
+load(0);icon();
+})();
+</script>
+</body>
+</html>
